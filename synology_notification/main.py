@@ -25,7 +25,7 @@ def root():
     If request use POST method, call the send notice method.
     :return:
     """
-    if request.method == "GET":
+    if request.method in ("GET", "HEAD"):
         docs = Path(__file__).parent / "html/index.html"
         return docs.read_text(encoding="utf-8")
     provider = g.provider

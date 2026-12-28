@@ -21,3 +21,14 @@ def test_root_get(client):
     """
     response = client.get("/")
     assert response.status_code == 200
+
+
+# pylint: disable=redefined-outer-name
+def test_root_head(client):
+    """
+    Test home HEAD route
+    :param client: TestClient object
+    :return:
+    """
+    response = client.head("/")
+    assert response.status_code == 200
