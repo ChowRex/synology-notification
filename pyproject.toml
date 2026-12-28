@@ -1,0 +1,18 @@
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["synology_notification"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90

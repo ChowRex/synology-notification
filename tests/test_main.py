@@ -19,5 +19,5 @@ def test_root_get(client):
     :param client: TestClient object
     :return:
     """
-    response = client.get('/')
+    response = client.get("/")
     assert response.status_code == 200

@@ -16,13 +16,17 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.test.txt
+      - name: Check code quality
+        run: |
+          black --check .
+          isort --check-only .
+          pylint synology_notification tests wsgi.py
       - name: Run tests with coverage
-        env:
-          BOT_KEY: ${{ secrets.BOT_KEY }}
         run: |
           coverage run -m pytest -v --capture=no --show-capture=all
       - name: Generate coverage report
         run: |
+          coverage report
           coverage xml
           coverage html
       - name: Upload coverage to Codecov

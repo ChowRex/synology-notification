@@ -1,0 +1,8 @@
+[MAIN]
+py-version = 3.9
+
+[FORMAT]
+max-line-length = 88
+
+[MESSAGES CONTROL]
+disable =

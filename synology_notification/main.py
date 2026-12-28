@@ -9,14 +9,14 @@ Main function
 """
 from pathlib import Path
 
-from flask import Flask, request
+from flask import Flask, g, request
 
-from ._verify import verify_api_with_required_headers, SupportedAPIProviders
+from ._verify import verify_api_with_required_headers
 
 app = Flask(__name__)
 
 
-@app.route('/', methods=["POST", "GET"])
+@app.route("/", methods=["POST", "GET"])
 @verify_api_with_required_headers
 def root():
     """
@@ -27,9 +27,7 @@ def root():
     """
     if request.method == "GET":
         docs = Path(__file__).parent / "html/index.html"
-        with open(docs, "r", encoding="utf-8") as _:
-            return _.read()
-    provider = request.args.get("api")
-    provider = SupportedAPIProviders.get_provider(provider)
+        return docs.read_text(encoding="utf-8")
+    provider = g.provider
     result = provider.send()
     return result

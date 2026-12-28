@@ -9,4 +9,5 @@ API providers module
 """
 
 from ._abstract import AbstractServiceProvider
+from .feishu import FeishuGroupBotSender
 from .wecom import WecomGroupBotSender

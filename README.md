@@ -196,6 +196,14 @@ If everything is OK, the website will show this document.
 
 </details>
 
+### Feishu group bot
+
+Use the same system notification settings, with these Feishu-specific values:
+
+- Webhook URL: *http://YOUR-DMS-IP:6789?api=feishu_group_bot&text=@@TEXT@@*
+- Required header: `Bot-Key` is the token in your Feishu bot webhook URL: `https://open.feishu.cn/open-apis/bot/v2/hook/<token>`
+- Optional header: `Bot-Secret` is the secret from the bot's `Signature verification` setting; add it only when that setting is enabled
+
 ### Verify webhook
 
 <details><summary>Click here to show</summary>
@@ -216,7 +224,7 @@ Once you've done above, you can test this webhook by open `Contorl Panel` applic
 
 - [ ] DingDing Group Bot
 
-- [ ] Lark(飞书) Group Bot
+- [x] Lark(飞书) Group Bot
 
 - [ ] Bark
 

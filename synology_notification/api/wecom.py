@@ -11,9 +11,10 @@ __all__ = ["WecomGroupBotSender"]
 
 from typing import List
 
-from flask import request
-from pywgb import SmartBot
+from flask import abort, current_app
+from pywgb.bot import TextBot
 
+from .._request import get_required_header, get_required_request_value
 from ._abstract import AbstractServiceProvider
 
 
@@ -35,8 +36,17 @@ class WecomGroupBotSender(AbstractServiceProvider):
         Wecom GroupBot notification send message
         :return: Result dict
         """
-        key = request.headers[self._Required_Headers_Key].strip()
-        bot = SmartBot(key)
-        text = request.args["text"].strip()
-        result = bot.send(text)
-        return result
+        key = get_required_header(self._Required_Headers_Key)
+        text = get_required_request_value("text")
+        try:
+            bot = TextBot(key)
+            return bot.send(text)
+        except ValueError:
+            current_app.logger.warning("Invalid WeCom bot key or message")
+            abort(400, description="Invalid WeCom bot key or message")
+        except ConnectionError:
+            current_app.logger.error("WeCom bot connection failed")
+            abort(502, description="WeCom notification service unavailable")
+        except OSError:
+            current_app.logger.error("WeCom bot rejected the message")
+            abort(502, description="WeCom notification service error")

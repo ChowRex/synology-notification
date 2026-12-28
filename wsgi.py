@@ -7,14 +7,11 @@ Entrance point for uWSGI
 - Created Time: 2025/6/24 17:01
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
-from logging import basicConfig, DEBUG
+from logging import DEBUG, basicConfig
 
 from synology_notification import application
 
-application.config["ENV"] = "production"
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     basicConfig(level=DEBUG)
-    application.config["ENV"] = "development"
     application.debug = True
     application.run(host="0.0.0.0", port=5555)

@@ -14,12 +14,12 @@ __all__ = [
 
 from enum import Enum
 from functools import wraps
-from typing import Callable
+from typing import Callable, Optional
 
-from flask import request, current_app, abort
+from flask import abort, current_app, g, request
 
-from .api import AbstractServiceProvider
-from .api import WecomGroupBotSender
+from ._request import get_request_value, get_required_header
+from .api import AbstractServiceProvider, FeishuGroupBotSender, WecomGroupBotSender
 
 
 # pylint: disable=invalid-name
@@ -27,6 +27,7 @@ class SupportedAPIProviders(Enum):
     """Supported API providers"""
 
     wecom_group_bot = WecomGroupBotSender
+    feishu_group_bot = FeishuGroupBotSender
 
     @classmethod
     def _all_providers(cls) -> dict[str, type[AbstractServiceProvider]]:
@@ -38,7 +39,7 @@ class SupportedAPIProviders(Enum):
         return providers
 
     @classmethod
-    def get_provider(cls, provider: str) -> AbstractServiceProvider:
+    def get_provider(cls, provider: Optional[str]) -> AbstractServiceProvider:
         """
         Get a specific API provider.
         :param provider: Provider name.
@@ -50,7 +51,7 @@ class SupportedAPIProviders(Enum):
             abort(400, description=msg)
         if provider not in providers:
             msg = f"Unsupported API provider: {provider}"
-            current_app.logger.critical(msg)
+            current_app.logger.warning(msg)
             abort(406, description=msg)
         instance = providers[provider]()
         return instance
@@ -64,26 +65,23 @@ def verify_api_with_required_headers(function: Callable):
     """
 
     @wraps(function)
-    def wrapper():
+    def wrapper(*args, **kwargs):
         """
         Check api string and required headers
         :return:
         """
         if request.method != "POST":
-            return function()
+            return function(*args, **kwargs)
         # Check API validation.
-        api = request.args.get("api", "")
+        api = get_request_value("api") or ""
         current_app.logger.debug("Specify API: %s", api)
         provider = SupportedAPIProviders.get_provider(api)
         current_app.logger.debug("Converted API provider: %s", provider)
         # Check required header keys
-        headers = request.headers
         assert isinstance(provider, AbstractServiceProvider)
         for required in provider.required_header_keys():
-            if required not in headers:
-                msg = f"Missing required header key: {required}"
-                current_app.logger.critical(msg)
-                abort(400, description=msg)
-        return function()
+            get_required_header(required)
+        g.provider = provider
+        return function(*args, **kwargs)
 
     return wrapper
