@@ -92,7 +92,7 @@ Follow the same path, install `Python 3.9` and make it stay in `Running` status.
 
     ![InputFolderName](synology_notification/static/image/InputFolderName.png)
 
-3. Navigate into the new folder, click `Action` ➡️ `Upload - Skip`, upload all the files.
+3. Navigate into the new folder, click `Upload` ➡️ `Upload - Skip`, upload all the files.
 
     ![UploadAllCode](synology_notification/static/image/UploadAllCode.png)
 

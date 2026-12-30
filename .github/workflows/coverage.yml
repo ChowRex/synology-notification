@@ -15,7 +15,7 @@ jobs:
           python-version: "3.9"
       - name: Install dependencies
         run: |
-          pip install -r requirements.test.txt
+          pip install -r tests/requirements.txt
       - name: Check code quality
         run: |
           black --check .
