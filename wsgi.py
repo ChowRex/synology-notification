@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Entrance point for uWSGI
 
@@ -7,6 +6,7 @@ Entrance point for uWSGI
 - Created Time: 2025/6/24 17:01
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 from logging import DEBUG, basicConfig
 
 from synology_notification import application

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Feishu API provider
 
@@ -7,13 +6,13 @@ Feishu API provider
 - Created Time: 2025/12/25 00:00
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 __all__ = ["FeishuGroupBotSender"]
 
 from base64 import b64encode
 from hashlib import sha256
 from hmac import new as hmac_new
 from time import time
-from typing import List
 from urllib.parse import quote
 
 import requests
@@ -32,7 +31,7 @@ class FeishuGroupBotSender(AbstractServiceProvider):
     _Timeout = 10
 
     @classmethod
-    def required_header_keys(cls) -> List[str]:
+    def required_header_keys(cls) -> list[str]:
         """
         Feishu Group Bot notification header keys
         :return: keys

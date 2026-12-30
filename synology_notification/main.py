@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Main function
 
@@ -7,6 +6,7 @@ Main function
 - Created Time: 2025/6/24 16:52
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 from pathlib import Path
 
 from flask import Flask, g, request

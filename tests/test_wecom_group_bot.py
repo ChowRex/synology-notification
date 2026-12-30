@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Test for Wecom Group Bot
 
@@ -12,8 +11,6 @@ Test for Wecom Group Bot
 from unittest.mock import patch
 
 from synology_notification.api import WecomGroupBotSender as WGBSender
-
-from . import client
 
 TEST_KEY = "12345678-1234-5678-1234-567812345678"
 

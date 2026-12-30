@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Shared request validation tests
 
@@ -10,8 +9,6 @@ Shared request validation tests
 
 # pylint: disable=unused-import
 from pytest import mark
-
-from . import client
 
 PROVIDERS = ["wecom_group_bot", "feishu_group_bot"]
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Synology DSM notification webhook: WeChat Work
 
@@ -7,6 +6,7 @@ Synology DSM notification webhook: WeChat Work
 - Created Time: 2025/6/24 16:50
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 __version__ = "0.0.1"
 
 __author__ = "Rex Zhou"

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 API providers module
 
@@ -8,6 +7,12 @@ API providers module
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
 
-from ._abstract import AbstractServiceProvider
-from .feishu import FeishuGroupBotSender
-from .wecom import WecomGroupBotSender
+from ._abstract import AbstractServiceProvider as AbstractServiceProvider
+from .feishu import FeishuGroupBotSender as FeishuGroupBotSender
+from .wecom import WecomGroupBotSender as WecomGroupBotSender
+
+__all__ = [
+    "AbstractServiceProvider",
+    "FeishuGroupBotSender",
+    "WecomGroupBotSender",
+]

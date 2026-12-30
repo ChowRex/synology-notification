@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 HTTP request parameter helpers
 
@@ -7,18 +6,18 @@ HTTP request parameter helpers
 - Created Time: 2025/12/25 00:00
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 __all__ = [
     "get_request_value",
     "get_required_header",
     "get_required_request_value",
 ]
 
-from typing import Optional
 
 from flask import abort, request
 
 
-def get_request_value(name: str) -> Optional[str]:
+def get_request_value(name: str) -> str | None:
     """
     Read a parameter from query string, JSON body or form body in that order.
     :param name: Parameter name
@@ -43,8 +42,9 @@ def get_required_request_value(name: str) -> str:
     :return: Stripped string value
     """
     value = get_request_value(name)
-    if not value:
+    if value is None:
         abort(400, description=f"Missing required parameter: {name}")
+        raise AssertionError("unreachable")  # pragma: no cover
     return value
 
 

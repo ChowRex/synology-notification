@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Abstract module
 
@@ -9,7 +8,6 @@ Abstract module
 """
 
 from abc import ABC, abstractmethod
-from typing import List
 
 
 class AbstractServiceProvider(ABC):
@@ -17,7 +15,7 @@ class AbstractServiceProvider(ABC):
 
     @classmethod
     @abstractmethod
-    def required_header_keys(cls) -> List[str]:
+    def required_header_keys(cls) -> list[str]:
         """
         Subclass must implement this method to return required header keys
         :return: List of header keys

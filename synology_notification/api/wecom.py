@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Wecom API provider
 
@@ -7,9 +6,9 @@ Wecom API provider
 - Created Time: 2025/6/25 14:33
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 __all__ = ["WecomGroupBotSender"]
 
-from typing import List
 
 from flask import abort, current_app
 from pywgb.bot import TextBot
@@ -24,7 +23,7 @@ class WecomGroupBotSender(AbstractServiceProvider):
     _Required_Headers_Key = "Bot-Key"
 
     @classmethod
-    def required_header_keys(cls) -> List[str]:
+    def required_header_keys(cls) -> list[str]:
         """
         Wecom GroupBot notification header keys
         :return: keys
@@ -50,3 +49,4 @@ class WecomGroupBotSender(AbstractServiceProvider):
         except OSError:
             current_app.logger.error("WeCom bot rejected the message")
             abort(502, description="WeCom notification service error")
+        raise RuntimeError("unreachable")  # pragma: no cover

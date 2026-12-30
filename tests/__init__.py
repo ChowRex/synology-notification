@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Tests module
 
@@ -7,6 +6,7 @@ Tests module
 - Created Time: 2025/6/26 09:40
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 from pytest import fixture
 
 from synology_notification import app
@@ -21,6 +21,5 @@ def client():
     app.config["TESTING"] = True
 
     # pylint: disable=redefined-outer-name
-    with app.test_client() as test_client:
-        with app.app_context():
-            yield test_client
+    with app.test_client() as test_client, app.app_context():
+        yield test_client

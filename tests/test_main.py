@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Basic test module
 
@@ -9,7 +8,6 @@ Basic test module
 """
 
 # pylint: disable=unused-import
-from . import client
 
 
 # pylint: disable=redefined-outer-name

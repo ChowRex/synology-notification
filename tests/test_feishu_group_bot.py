@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Test for Feishu Group Bot
 
@@ -18,8 +17,6 @@ from requests import ConnectionError as RequestsConnectionError
 from requests import Timeout as RequestsTimeout
 
 from synology_notification.api import FeishuGroupBotSender as FGBSender
-
-from . import client
 
 
 # pylint: disable=protected-access,redefined-outer-name

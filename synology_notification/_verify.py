@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Verify the requests headers module
 
@@ -7,14 +6,15 @@ Verify the requests headers module
 - Created Time: 2025/6/24 17:18
 - Copyright: Copyright © 2025 Rex Zhou. All rights reserved.
 """
+
 __all__ = [
     "SupportedAPIProviders",
     "verify_api_with_required_headers",
 ]
 
+from collections.abc import Callable
 from enum import Enum
 from functools import wraps
-from typing import Callable, Optional
 
 from flask import abort, current_app, g, request
 
@@ -39,7 +39,7 @@ class SupportedAPIProviders(Enum):
         return providers
 
     @classmethod
-    def get_provider(cls, provider: Optional[str]) -> AbstractServiceProvider:
+    def get_provider(cls, provider: str | None) -> AbstractServiceProvider:
         """
         Get a specific API provider.
         :param provider: Provider name.
@@ -49,11 +49,12 @@ class SupportedAPIProviders(Enum):
         if not provider:
             msg = "Must provide a provider name"
             abort(400, description=msg)
-        if provider not in providers:
-            msg = f"Unsupported API provider: {provider}"
+        provider_name = str(provider)
+        if provider_name not in providers:
+            msg = f"Unsupported API provider: {provider_name}"
             current_app.logger.warning(msg)
             abort(406, description=msg)
-        instance = providers[provider]()
+        instance = providers[provider_name]()
         return instance
 
 
